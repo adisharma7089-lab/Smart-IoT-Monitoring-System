@@ -1,0 +1,48 @@
+{
+  "m1": {
+    "f1": 0.5274725274725275,
+    "roc_auc": 0.8885584786205903,
+    "n_anomalies_detected": 42,
+    "n_true_anomalies": 49,
+    "threshold": 0.5108673182863493
+  },
+  "m2": {
+    "anomaly_threshold": 0.6572651267051697,
+    "anomalies_detected": 594
+  },
+  "m3": {
+    "weighted_f1": 0.7413191806275201
+  },
+  "m4": {
+    "rmse": 42.42378132226885,
+    "mae": 38.93960189819336,
+    "nasa_score": 775466.3125
+  },
+  "m5": {
+    "fusion_mse": 3296.66494481221
+  },
+  "m6": {
+    "accuracy": 1.0
+  },
+  "m7": {
+    "mae": 6.543044567108154
+  },
+  "m8": {
+    "comparison": {
+      "static_f1": 0.6440677966101694,
+      "bayesian_f1": 0.7361111111111112,
+      "improvement_pct": 14.290935672514637,
+      "static_threshold": 1.3200707214977259,
+      "bayesian_threshold": 1.1165813138635072
+    }
+  },
+  "m9": {
+    "explanation": "Prediction: Critical\nTop features INCREASING fault probability:\n  + s8_skew: +0.0000\n  + s18_fft_mean: +0.0000\n  + s5_max: +0.0000\nTop features DECREASING fault probability:\n  - s21_ptp: -0.0000\n  - s6_ptp: -0.0000\n  - s6_min: -0.0000"
+  },
+  "m10": {
+    "teacher_accuracy": 1.0,
+    "student_accuracy": 1.0,
+    "accuracy_retention": 1.0,
+    "param_compression": 15.16983016983017
+  }
+}

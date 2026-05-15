@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+outputs/models/
+outputs/plots/
+outputs/pipeline.log
+.vscode/
+*.ipynb_checkpoints

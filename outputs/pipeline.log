@@ -1,0 +1,495 @@
+2026-05-13 13:04:45,205 [INFO] IoTPlatform: Smart Industrial IoT Monitoring Platform
+2026-05-13 13:04:45,205 [INFO] IoTPlatform: Version: 1.0.0
+2026-05-13 13:04:45,205 [INFO] IoTPlatform: Running full pipeline (all 10 modules)...
+2026-05-13 13:04:47,105 [INFO] M1_Anomaly: ==================================================
+2026-05-13 13:04:47,106 [INFO] M1_Anomaly: MODULE 1: Anomaly Detection (Isolation Forest)
+2026-05-13 13:04:47,106 [INFO] M1_Anomaly: ==================================================
+2026-05-13 13:04:47,106 [INFO] M1_Anomaly: Generating synthetic sensor data...
+2026-05-13 13:04:47,184 [INFO] M1_Anomaly: Fitting Isolation Forest...
+2026-05-13 13:04:47,359 [INFO] M1_Anomaly: Anomaly threshold set at 95th percentile: 0.5109
+2026-05-13 13:04:49,279 [INFO] M1_Anomaly: M1 Evaluation: F1=0.527, AUC=0.889
+2026-05-13 13:04:49,330 [INFO] M1_Anomaly: M1 model saved to outputs/models/m1_isolation_forest.pkl
+2026-05-13 13:04:49,330 [INFO] M1_Anomaly: M1 complete.
+
+2026-05-13 13:04:49,353 [INFO] M2_Denoising: ==================================================
+2026-05-13 13:04:49,353 [INFO] M2_Denoising: MODULE 2: Signal Denoising (LSTM Autoencoder)
+2026-05-13 13:04:49,353 [INFO] M2_Denoising: ==================================================
+2026-05-13 13:04:49,413 [INFO] M2_Denoising: Created 2970 windows of shape (30, 8)
+2026-05-13 13:04:51,687 [INFO] M2_Denoising: Training LSTM Autoencoder on cpu...
+2026-05-13 13:04:55,587 [INFO] M2_Denoising: Reconstruction error threshold: 0.692021
+2026-05-13 13:04:55,669 [INFO] M2_Denoising: Detected 594 anomalous windows from 594 test windows
+2026-05-13 13:04:56,429 [INFO] M2_Denoising: M2 model saved to outputs/models/m2_lstm_autoencoder.pt
+2026-05-13 13:04:56,429 [INFO] M2_Denoising: M2 complete.
+
+2026-05-13 13:04:56,457 [INFO] M3_Maintenance: ==================================================
+2026-05-13 13:04:56,457 [INFO] M3_Maintenance: MODULE 3: Predictive Maintenance (Random Forest)
+2026-05-13 13:04:56,457 [INFO] M3_Maintenance: ==================================================
+2026-05-13 13:04:56,457 [INFO] M3_Maintenance: Generating CMAPSS-like engine data...
+2026-05-13 13:04:57,650 [INFO] M3_Maintenance: Engineering features from sensor windows...
+2026-05-13 13:05:03,419 [INFO] M3_Maintenance: Fitting Random Forest on 965 samples, 231 features...
+2026-05-13 13:05:03,922 [INFO] M3_Maintenance: Train weighted F1: 1.000
+2026-05-13 13:05:15,270 [INFO] M3_Maintenance: Cross-val F1: 0.695 ± 0.026
+2026-05-13 13:05:16,152 [INFO] M3_Maintenance: M3 model saved to outputs/models/m3_random_forest.pkl
+2026-05-13 13:05:16,152 [INFO] M3_Maintenance: M3 complete. Weighted F1: 0.741
+
+2026-05-13 13:05:16,200 [INFO] M4_RUL: ==================================================
+2026-05-13 13:05:16,200 [INFO] M4_RUL: MODULE 4: Remaining Useful Life (LSTM Regression)
+2026-05-13 13:05:16,200 [INFO] M4_RUL: ==================================================
+2026-05-13 13:05:18,018 [INFO] M4_RUL: Training LSTM RUL model on cpu...
+2026-05-13 13:06:22,333 [INFO] M4_RUL: Best val loss: 1813.4780
+2026-05-13 13:06:23,168 [INFO] M4_RUL: M4 Test - RMSE: 42.31, MAE: 38.80, NASA Score: 804949.94
+2026-05-13 13:06:23,866 [INFO] M4_RUL: M4 model saved to outputs/models/m4_lstm_rul.pt
+2026-05-13 13:06:23,866 [INFO] M4_RUL: M4 complete. RMSE=42.31, MAE=38.80
+
+2026-05-13 13:06:23,968 [INFO] M5_Fusion: ==================================================
+2026-05-13 13:06:23,968 [INFO] M5_Fusion: MODULE 5: Sensor Fusion (Kalman Filter + GRU)
+2026-05-13 13:06:23,968 [INFO] M5_Fusion: ==================================================
+2026-05-13 13:06:24,013 [INFO] M5_Fusion: Step 1: Applying Kalman Filter...
+2026-05-13 13:06:24,106 [INFO] M5_Fusion: Step 2: Training GRU corrector on cpu...
+2026-05-13 13:06:34,539 [INFO] M5_Fusion: M5 model saved to outputs/models/m5_fusion_gru.pt
+2026-05-13 13:06:34,540 [INFO] M5_Fusion: M5 complete. Fusion MSE: 1201.52192
+
+2026-05-13 13:06:34,567 [INFO] M6_Fault: ==================================================
+2026-05-13 13:06:34,567 [INFO] M6_Fault: MODULE 6: Fault Classification (1D CNN)
+2026-05-13 13:06:34,567 [INFO] M6_Fault: ==================================================
+2026-05-13 13:06:34,703 [INFO] M6_Fault: Dataset: (2000, 1024), classes: [0 1 2 3]
+2026-05-13 13:06:34,717 [INFO] M6_Fault: Training 1D CNN on cpu...
+2026-05-13 13:06:48,032 [INFO] M6_Fault: M6 Test Accuracy: 1.000
+2026-05-13 13:06:48,603 [INFO] M6_Fault: M6 model saved to outputs/models/m6_cnn1d_fault.pt
+2026-05-13 13:06:48,603 [INFO] M6_Fault: M6 complete. Accuracy: 1.000
+
+2026-05-13 13:06:48,641 [INFO] M7_Forecasting: ==================================================
+2026-05-13 13:06:48,641 [INFO] M7_Forecasting: MODULE 7: Load Forecasting (Temporal Fusion Transformer)
+2026-05-13 13:06:48,642 [INFO] M7_Forecasting: ==================================================
+2026-05-13 13:06:48,677 [INFO] M7_Forecasting: Training TFT Forecaster on cpu...
+2026-05-13 13:07:21,531 [INFO] M7_Forecasting: M7 Test MAE: 45.038
+2026-05-13 13:07:22,142 [INFO] M7_Forecasting: M7 model saved to outputs/models/m7_tft_forecaster.pt
+2026-05-13 13:07:22,142 [INFO] M7_Forecasting: M7 complete. MAE=45.038
+
+2026-05-13 13:07:22,484 [INFO] M8_Threshold: ==================================================
+2026-05-13 13:07:22,485 [INFO] M8_Threshold: MODULE 8: Adaptive Thresholds (Bayesian Optimisation)
+2026-05-13 13:07:22,485 [INFO] M8_Threshold: ==================================================
+2026-05-13 13:07:22,486 [INFO] M8_Threshold: Optimising thresholds for 3 machines...
+2026-05-13 13:07:22,550 [INFO] M8_Threshold: Machine 'machine_A': Best threshold=1.1110, F1=0.731
+2026-05-13 13:07:22,606 [INFO] M8_Threshold: Machine 'machine_B': Best threshold=1.1007, F1=0.745
+2026-05-13 13:07:22,656 [INFO] M8_Threshold: Machine 'machine_C': Best threshold=1.0655, F1=0.754
+2026-05-13 13:07:23,074 [INFO] M8_Threshold: Machine 'comparison': Best threshold=1.1110, F1=0.731
+2026-05-13 13:07:23,075 [INFO] M8_Threshold: Static F1: 0.644 | Bayesian F1: 0.731 | Improvement: 13.5%
+2026-05-13 13:07:23,077 [INFO] M8_Threshold: M8 thresholds saved to outputs/models/m8_thresholds.json
+2026-05-13 13:07:23,077 [INFO] M8_Threshold: M8 complete. Avg F1: 0.743
+
+2026-05-13 13:07:23,116 [INFO] M9_Explainability: ==================================================
+2026-05-13 13:07:23,129 [INFO] M9_Explainability: MODULE 9: Root Cause Analysis (SHAP + DoWhy)
+2026-05-13 13:07:23,130 [INFO] M9_Explainability: ==================================================
+2026-05-13 13:07:28,714 [INFO] M3_Maintenance: Fitting Random Forest on 733 samples, 231 features...
+2026-05-13 13:07:29,147 [INFO] M3_Maintenance: Train weighted F1: 1.000
+2026-05-13 13:07:37,740 [INFO] M3_Maintenance: Cross-val F1: 0.723 ± 0.035
+2026-05-13 13:07:42,226 [INFO] M9_Explainability: SHAP explainer initialised (type=tree)
+2026-05-13 13:07:42,828 [WARNING] M9_Explainability: Could not generate SHAP plot: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+2026-05-13 13:09:58,907 [INFO] IoTPlatform: Smart Industrial IoT Monitoring Platform
+2026-05-13 13:09:58,907 [INFO] IoTPlatform: Version: 1.0.0
+2026-05-13 13:09:58,908 [INFO] IoTPlatform: Running full pipeline (all 10 modules)...
+2026-05-13 13:09:59,862 [INFO] M1_Anomaly: ==================================================
+2026-05-13 13:09:59,862 [INFO] M1_Anomaly: MODULE 1: Anomaly Detection (Isolation Forest)
+2026-05-13 13:09:59,862 [INFO] M1_Anomaly: ==================================================
+2026-05-13 13:09:59,862 [INFO] M1_Anomaly: Generating synthetic sensor data...
+2026-05-13 13:09:59,940 [INFO] M1_Anomaly: Fitting Isolation Forest...
+2026-05-13 13:10:00,124 [INFO] M1_Anomaly: Anomaly threshold set at 95th percentile: 0.5109
+2026-05-13 13:10:01,532 [INFO] M1_Anomaly: M1 Evaluation: F1=0.527, AUC=0.889
+2026-05-13 13:10:01,597 [INFO] M1_Anomaly: M1 model saved to outputs/models/m1_isolation_forest.pkl
+2026-05-13 13:10:01,597 [INFO] M1_Anomaly: M1 complete.
+
+2026-05-13 13:10:01,602 [INFO] M2_Denoising: ==================================================
+2026-05-13 13:10:01,603 [INFO] M2_Denoising: MODULE 2: Signal Denoising (LSTM Autoencoder)
+2026-05-13 13:10:01,603 [INFO] M2_Denoising: ==================================================
+2026-05-13 13:10:01,665 [INFO] M2_Denoising: Created 2970 windows of shape (30, 8)
+2026-05-13 13:10:03,909 [INFO] M2_Denoising: Training LSTM Autoencoder on cpu...
+2026-05-13 13:10:15,820 [INFO] M2_Denoising: Epoch [10/50] Train: 0.2954, Val: 3204.3642
+2026-05-13 13:10:31,303 [INFO] M2_Denoising: Epoch [20/50] Train: 0.2868, Val: 3205.0175
+2026-05-13 13:10:46,986 [INFO] M2_Denoising: Epoch [30/50] Train: 0.2844, Val: 3210.6733
+2026-05-13 13:11:00,732 [INFO] M2_Denoising: Epoch [40/50] Train: 0.2822, Val: 3212.1447
+2026-05-13 13:11:44,353 [INFO] IoTPlatform: Smart Industrial IoT Monitoring Platform
+2026-05-13 13:11:44,353 [INFO] IoTPlatform: Version: 1.0.0
+2026-05-13 13:11:44,353 [INFO] IoTPlatform: Running full pipeline (all 10 modules)...
+2026-05-13 13:11:45,037 [INFO] M1_Anomaly: ==================================================
+2026-05-13 13:11:45,038 [INFO] M1_Anomaly: MODULE 1: Anomaly Detection (Isolation Forest)
+2026-05-13 13:11:45,038 [INFO] M1_Anomaly: ==================================================
+2026-05-13 13:11:45,038 [INFO] M1_Anomaly: Generating synthetic sensor data...
+2026-05-13 13:11:45,094 [INFO] M1_Anomaly: Fitting Isolation Forest...
+2026-05-13 13:11:45,262 [INFO] M1_Anomaly: Anomaly threshold set at 95th percentile: 0.5109
+2026-05-13 13:11:46,488 [INFO] M1_Anomaly: M1 Evaluation: F1=0.527, AUC=0.889
+2026-05-13 13:11:46,546 [INFO] M1_Anomaly: M1 model saved to outputs/models/m1_isolation_forest.pkl
+2026-05-13 13:11:46,546 [INFO] M1_Anomaly: M1 complete.
+
+2026-05-13 13:11:46,548 [INFO] M2_Denoising: ==================================================
+2026-05-13 13:11:46,549 [INFO] M2_Denoising: MODULE 2: Signal Denoising (LSTM Autoencoder)
+2026-05-13 13:11:46,549 [INFO] M2_Denoising: ==================================================
+2026-05-13 13:11:46,604 [INFO] M2_Denoising: Created 2970 windows of shape (30, 8)
+2026-05-13 13:11:48,045 [INFO] M2_Denoising: Training LSTM Autoencoder on cpu...
+2026-05-13 13:11:59,469 [INFO] M2_Denoising: Epoch [10/50] Train: 0.2954, Val: 3204.3642
+2026-05-13 13:12:13,194 [INFO] M2_Denoising: Epoch [20/50] Train: 0.2868, Val: 3205.0175
+2026-05-13 13:12:25,722 [INFO] M2_Denoising: Epoch [30/50] Train: 0.2844, Val: 3210.6733
+2026-05-13 13:12:38,202 [INFO] M2_Denoising: Epoch [40/50] Train: 0.2822, Val: 3212.1447
+2026-05-13 13:12:51,071 [INFO] M2_Denoising: Epoch [50/50] Train: 0.2880, Val: 3209.7549
+2026-05-13 13:12:51,435 [INFO] M2_Denoising: Reconstruction error threshold: 0.665661
+2026-05-13 13:12:51,522 [INFO] M2_Denoising: Detected 594 anomalous windows from 594 test windows
+2026-05-13 13:12:52,299 [INFO] M2_Denoising: M2 model saved to outputs/models/m2_lstm_autoencoder.pt
+2026-05-13 13:12:52,299 [INFO] M2_Denoising: M2 complete.
+
+2026-05-13 13:12:52,305 [INFO] M3_Maintenance: ==================================================
+2026-05-13 13:12:52,306 [INFO] M3_Maintenance: MODULE 3: Predictive Maintenance (Random Forest)
+2026-05-13 13:12:52,306 [INFO] M3_Maintenance: ==================================================
+2026-05-13 13:12:52,306 [INFO] M3_Maintenance: Generating CMAPSS-like engine data...
+2026-05-13 13:12:53,428 [INFO] M3_Maintenance: Engineering features from sensor windows...
+2026-05-13 13:12:59,988 [INFO] M3_Maintenance: Fitting Random Forest on 965 samples, 231 features...
+2026-05-13 13:13:00,537 [INFO] M3_Maintenance: Train weighted F1: 1.000
+2026-05-13 13:13:14,825 [INFO] M3_Maintenance: Cross-val F1: 0.695 ± 0.026
+2026-05-13 13:13:15,795 [INFO] M3_Maintenance: M3 model saved to outputs/models/m3_random_forest.pkl
+2026-05-13 13:13:15,795 [INFO] M3_Maintenance: M3 complete. Weighted F1: 0.741
+
+2026-05-13 13:13:15,807 [INFO] M4_RUL: ==================================================
+2026-05-13 13:13:15,807 [INFO] M4_RUL: MODULE 4: Remaining Useful Life (LSTM Regression)
+2026-05-13 13:13:15,808 [INFO] M4_RUL: ==================================================
+2026-05-13 13:13:18,078 [INFO] M4_RUL: Training LSTM RUL model on cpu...
+2026-05-13 13:18:01,014 [INFO] M4_RUL: Epoch [20/100] Train: 1986.5323, Val: 1828.8597
+2026-05-13 13:22:38,610 [INFO] M4_RUL: Epoch [40/100] Train: 1940.7432, Val: 1821.9247
+2026-05-13 13:23:39,615 [INFO] IoTPlatform: Smart Industrial IoT Monitoring Platform
+2026-05-13 13:23:39,616 [INFO] IoTPlatform: Version: 1.0.0
+2026-05-13 13:23:39,616 [INFO] IoTPlatform: Running full pipeline (all 10 modules)...
+2026-05-13 13:23:40,425 [INFO] M1_Anomaly: ==================================================
+2026-05-13 13:23:40,425 [INFO] M1_Anomaly: MODULE 1: Anomaly Detection (Isolation Forest)
+2026-05-13 13:23:40,425 [INFO] M1_Anomaly: ==================================================
+2026-05-13 13:23:40,425 [INFO] M1_Anomaly: Generating synthetic sensor data...
+2026-05-13 13:23:40,483 [INFO] M1_Anomaly: Fitting Isolation Forest...
+2026-05-13 13:23:40,661 [INFO] M1_Anomaly: Anomaly threshold set at 95th percentile: 0.5109
+2026-05-13 13:23:41,910 [INFO] M1_Anomaly: M1 Evaluation: F1=0.527, AUC=0.889
+2026-05-13 13:23:41,952 [INFO] M1_Anomaly: M1 model saved to outputs/models/m1_isolation_forest.pkl
+2026-05-13 13:23:41,952 [INFO] M1_Anomaly: M1 complete.
+
+2026-05-13 13:23:41,957 [INFO] M2_Denoising: ==================================================
+2026-05-13 13:23:41,957 [INFO] M2_Denoising: MODULE 2: Signal Denoising (LSTM Autoencoder)
+2026-05-13 13:23:41,957 [INFO] M2_Denoising: ==================================================
+2026-05-13 13:23:42,017 [INFO] M2_Denoising: Created 2970 windows of shape (30, 8)
+2026-05-13 13:23:43,874 [INFO] M2_Denoising: Training LSTM Autoencoder on cpu...
+2026-05-13 13:23:55,170 [INFO] M2_Denoising: Epoch [10/20] Train: 0.2954, Val: 3204.3642
+2026-05-13 13:24:08,192 [INFO] M2_Denoising: Epoch [20/20] Train: 0.2868, Val: 3205.0175
+2026-05-13 13:24:08,454 [INFO] M2_Denoising: Reconstruction error threshold: 0.657265
+2026-05-13 13:24:08,543 [INFO] M2_Denoising: Detected 594 anomalous windows from 594 test windows
+2026-05-13 13:24:09,322 [INFO] M2_Denoising: M2 model saved to outputs/models/m2_lstm_autoencoder.pt
+2026-05-13 13:24:09,322 [INFO] M2_Denoising: M2 complete.
+
+2026-05-13 13:24:09,336 [INFO] M3_Maintenance: ==================================================
+2026-05-13 13:24:09,336 [INFO] M3_Maintenance: MODULE 3: Predictive Maintenance (Random Forest)
+2026-05-13 13:24:09,336 [INFO] M3_Maintenance: ==================================================
+2026-05-13 13:24:09,336 [INFO] M3_Maintenance: Generating CMAPSS-like engine data...
+2026-05-13 13:24:10,630 [INFO] M3_Maintenance: Engineering features from sensor windows...
+2026-05-13 13:24:16,852 [INFO] M3_Maintenance: Fitting Random Forest on 965 samples, 231 features...
+2026-05-13 13:24:17,356 [INFO] M3_Maintenance: Train weighted F1: 1.000
+2026-05-13 13:24:31,945 [INFO] M3_Maintenance: Cross-val F1: 0.695 ± 0.026
+2026-05-13 13:24:32,730 [INFO] M3_Maintenance: M3 model saved to outputs/models/m3_random_forest.pkl
+2026-05-13 13:24:32,730 [INFO] M3_Maintenance: M3 complete. Weighted F1: 0.741
+
+2026-05-13 13:24:32,737 [INFO] M4_RUL: ==================================================
+2026-05-13 13:24:32,737 [INFO] M4_RUL: MODULE 4: Remaining Useful Life (LSTM Regression)
+2026-05-13 13:24:32,738 [INFO] M4_RUL: ==================================================
+2026-05-13 13:24:34,422 [INFO] M4_RUL: Training LSTM RUL model on cpu...
+2026-05-13 13:25:37,510 [INFO] M4_RUL: Epoch [20/30] Train: 1866.5892, Val: 1828.3388
+2026-05-13 13:26:09,259 [INFO] M4_RUL: Best val loss: 1788.6955
+2026-05-13 13:26:09,512 [INFO] M4_RUL: M4 Test - RMSE: 42.42, MAE: 38.94, NASA Score: 775466.31
+2026-05-13 13:26:10,270 [INFO] M4_RUL: M4 model saved to outputs/models/m4_lstm_rul.pt
+2026-05-13 13:26:10,270 [INFO] M4_RUL: M4 complete. RMSE=42.42, MAE=38.94
+
+2026-05-13 13:26:10,370 [INFO] M5_Fusion: ==================================================
+2026-05-13 13:26:10,370 [INFO] M5_Fusion: MODULE 5: Sensor Fusion (Kalman Filter + GRU)
+2026-05-13 13:26:10,371 [INFO] M5_Fusion: ==================================================
+2026-05-13 13:26:10,433 [INFO] M5_Fusion: Step 1: Applying Kalman Filter...
+2026-05-13 13:26:10,535 [INFO] M5_Fusion: Step 2: Training GRU corrector on cpu...
+2026-05-13 13:26:26,759 [INFO] M5_Fusion: Epoch [10/20] Loss: 77.15005
+2026-05-13 13:26:43,570 [INFO] M5_Fusion: Epoch [20/20] Loss: 66.28899
+2026-05-13 13:26:49,598 [INFO] M5_Fusion: M5 model saved to outputs/models/m5_fusion_gru.pt
+2026-05-13 13:26:49,598 [INFO] M5_Fusion: M5 complete. Fusion MSE: 3296.66494
+
+2026-05-13 13:26:49,603 [INFO] M6_Fault: ==================================================
+2026-05-13 13:26:49,603 [INFO] M6_Fault: MODULE 6: Fault Classification (1D CNN)
+2026-05-13 13:26:49,603 [INFO] M6_Fault: ==================================================
+2026-05-13 13:26:49,750 [INFO] M6_Fault: Dataset: (2000, 1024), classes: [0 1 2 3]
+2026-05-13 13:26:49,764 [INFO] M6_Fault: Training 1D CNN on cpu...
+2026-05-13 13:27:31,672 [INFO] M6_Fault: Epoch [10/20] Train Loss: 0.0003 Acc: 1.000 | Val Loss: 0.0000 Acc: 1.000
+2026-05-13 13:28:13,870 [INFO] M6_Fault: Epoch [20/20] Train Loss: 0.0002 Acc: 1.000 | Val Loss: 0.0000 Acc: 1.000
+2026-05-13 13:28:14,123 [INFO] M6_Fault: M6 Test Accuracy: 1.000
+2026-05-13 13:28:14,755 [INFO] M6_Fault: M6 model saved to outputs/models/m6_cnn1d_fault.pt
+2026-05-13 13:28:14,755 [INFO] M6_Fault: M6 complete. Accuracy: 1.000
+
+2026-05-13 13:28:14,770 [INFO] M7_Forecasting: ==================================================
+2026-05-13 13:28:14,770 [INFO] M7_Forecasting: MODULE 7: Load Forecasting (Temporal Fusion Transformer)
+2026-05-13 13:28:14,770 [INFO] M7_Forecasting: ==================================================
+2026-05-13 13:28:14,836 [INFO] M7_Forecasting: Training TFT Forecaster on cpu...
+2026-05-13 13:31:46,801 [INFO] M7_Forecasting: Epoch [20/25] Train: 2.6113, Val: 2.2361
+2026-05-13 13:32:37,369 [INFO] M7_Forecasting: M7 Test MAE: 6.543
+2026-05-13 13:32:37,965 [INFO] M7_Forecasting: M7 model saved to outputs/models/m7_tft_forecaster.pt
+2026-05-13 13:32:37,965 [INFO] M7_Forecasting: M7 complete. MAE=6.543
+
+2026-05-13 13:32:38,335 [INFO] M8_Threshold: ==================================================
+2026-05-13 13:32:38,336 [INFO] M8_Threshold: MODULE 8: Adaptive Thresholds (Bayesian Optimisation)
+2026-05-13 13:32:38,336 [INFO] M8_Threshold: ==================================================
+2026-05-13 13:32:38,338 [INFO] M8_Threshold: Optimising thresholds for 3 machines...
+2026-05-13 13:32:38,662 [INFO] M8_Threshold: Machine 'machine_A': Best threshold=1.1166, F1=0.736
+2026-05-13 13:32:38,964 [INFO] M8_Threshold: Machine 'machine_B': Best threshold=0.9868, F1=0.764
+2026-05-13 13:32:39,243 [INFO] M8_Threshold: Machine 'machine_C': Best threshold=1.0833, F1=0.765
+2026-05-13 13:32:39,873 [INFO] M8_Threshold: Machine 'comparison': Best threshold=1.1166, F1=0.736
+2026-05-13 13:32:39,873 [INFO] M8_Threshold: Static F1: 0.644 | Bayesian F1: 0.736 | Improvement: 14.3%
+2026-05-13 13:32:39,875 [INFO] M8_Threshold: M8 thresholds saved to outputs/models/m8_thresholds.json
+2026-05-13 13:32:39,876 [INFO] M8_Threshold: M8 complete. Avg F1: 0.755
+
+2026-05-13 13:32:39,886 [INFO] M9_Explainability: ==================================================
+2026-05-13 13:32:39,887 [INFO] M9_Explainability: MODULE 9: Root Cause Analysis (SHAP + DoWhy)
+2026-05-13 13:32:39,887 [INFO] M9_Explainability: ==================================================
+2026-05-13 13:32:46,057 [INFO] M3_Maintenance: Fitting Random Forest on 733 samples, 231 features...
+2026-05-13 13:32:46,526 [INFO] M3_Maintenance: Train weighted F1: 1.000
+2026-05-13 13:33:01,700 [INFO] M3_Maintenance: Cross-val F1: 0.723 ± 0.035
+2026-05-13 13:33:04,870 [INFO] M9_Explainability: SHAP explainer initialised (type=tree)
+2026-05-13 13:33:05,696 [INFO] M9_Explainability: SHAP summary plot saved: outputs/plots/m9_shap_summary.png
+2026-05-13 13:37:46,629 [INFO] IoTPlatform: Smart Industrial IoT Monitoring Platform
+2026-05-13 13:37:46,630 [INFO] IoTPlatform: Version: 1.0.0
+2026-05-13 13:37:46,630 [INFO] IoTPlatform: Running full pipeline (all 10 modules)...
+2026-05-13 13:37:47,455 [INFO] M1_Anomaly: ==================================================
+2026-05-13 13:37:47,455 [INFO] M1_Anomaly: MODULE 1: Anomaly Detection (Isolation Forest)
+2026-05-13 13:37:47,455 [INFO] M1_Anomaly: ==================================================
+2026-05-13 13:37:47,455 [INFO] M1_Anomaly: Generating synthetic sensor data...
+2026-05-13 13:37:47,530 [INFO] M1_Anomaly: Fitting Isolation Forest...
+2026-05-13 13:37:47,700 [INFO] M1_Anomaly: Anomaly threshold set at 95th percentile: 0.5109
+2026-05-13 13:37:49,003 [INFO] M1_Anomaly: M1 Evaluation: F1=0.527, AUC=0.889
+2026-05-13 13:37:49,051 [INFO] M1_Anomaly: M1 model saved to outputs/models/m1_isolation_forest.pkl
+2026-05-13 13:37:49,052 [INFO] M1_Anomaly: M1 complete.
+
+2026-05-13 13:37:49,079 [INFO] M2_Denoising: ==================================================
+2026-05-13 13:37:49,079 [INFO] M2_Denoising: MODULE 2: Signal Denoising (LSTM Autoencoder)
+2026-05-13 13:37:49,079 [INFO] M2_Denoising: ==================================================
+2026-05-13 13:37:49,142 [INFO] M2_Denoising: Created 2970 windows of shape (30, 8)
+2026-05-13 13:37:52,037 [INFO] M2_Denoising: Training LSTM Autoencoder on cpu...
+2026-05-13 13:38:03,049 [INFO] M2_Denoising: Epoch [10/20] Train: 0.2954, Val: 3204.3642
+2026-05-13 13:38:14,128 [INFO] M2_Denoising: Epoch [20/20] Train: 0.2868, Val: 3205.0175
+2026-05-13 13:38:14,393 [INFO] M2_Denoising: Reconstruction error threshold: 0.657265
+2026-05-13 13:38:14,469 [INFO] M2_Denoising: Detected 594 anomalous windows from 594 test windows
+2026-05-13 13:38:15,188 [INFO] M2_Denoising: M2 model saved to outputs/models/m2_lstm_autoencoder.pt
+2026-05-13 13:38:15,188 [INFO] M2_Denoising: M2 complete.
+
+2026-05-13 13:38:15,194 [INFO] M3_Maintenance: ==================================================
+2026-05-13 13:38:15,194 [INFO] M3_Maintenance: MODULE 3: Predictive Maintenance (Random Forest)
+2026-05-13 13:38:15,195 [INFO] M3_Maintenance: ==================================================
+2026-05-13 13:38:15,195 [INFO] M3_Maintenance: Generating CMAPSS-like engine data...
+2026-05-13 13:38:16,288 [INFO] M3_Maintenance: Engineering features from sensor windows...
+2026-05-13 13:38:22,068 [INFO] M3_Maintenance: Fitting Random Forest on 965 samples, 231 features...
+2026-05-13 13:38:22,561 [INFO] M3_Maintenance: Train weighted F1: 1.000
+2026-05-13 13:38:34,406 [INFO] M3_Maintenance: Cross-val F1: 0.695 ± 0.026
+2026-05-13 13:38:35,308 [INFO] M3_Maintenance: M3 model saved to outputs/models/m3_random_forest.pkl
+2026-05-13 13:38:35,309 [INFO] M3_Maintenance: M3 complete. Weighted F1: 0.741
+
+2026-05-13 13:38:35,318 [INFO] M4_RUL: ==================================================
+2026-05-13 13:38:35,319 [INFO] M4_RUL: MODULE 4: Remaining Useful Life (LSTM Regression)
+2026-05-13 13:38:35,319 [INFO] M4_RUL: ==================================================
+2026-05-13 13:38:36,968 [INFO] M4_RUL: Training LSTM RUL model on cpu...
+2026-05-13 13:39:48,574 [INFO] M4_RUL: Epoch [20/30] Train: 1866.5892, Val: 1828.3388
+2026-05-13 13:40:21,798 [INFO] M4_RUL: Best val loss: 1788.6955
+2026-05-13 13:40:22,059 [INFO] M4_RUL: M4 Test - RMSE: 42.42, MAE: 38.94, NASA Score: 775466.31
+2026-05-13 13:40:22,851 [INFO] M4_RUL: M4 model saved to outputs/models/m4_lstm_rul.pt
+2026-05-13 13:40:22,851 [INFO] M4_RUL: M4 complete. RMSE=42.42, MAE=38.94
+
+2026-05-13 13:40:22,983 [INFO] M5_Fusion: ==================================================
+2026-05-13 13:40:22,983 [INFO] M5_Fusion: MODULE 5: Sensor Fusion (Kalman Filter + GRU)
+2026-05-13 13:40:22,983 [INFO] M5_Fusion: ==================================================
+2026-05-13 13:40:23,056 [INFO] M5_Fusion: Step 1: Applying Kalman Filter...
+2026-05-13 13:40:23,161 [INFO] M5_Fusion: Step 2: Training GRU corrector on cpu...
+2026-05-13 13:40:42,253 [INFO] M5_Fusion: Epoch [10/20] Loss: 77.15005
+2026-05-13 13:40:58,071 [INFO] M5_Fusion: Epoch [20/20] Loss: 66.28899
+2026-05-13 13:41:05,015 [INFO] M5_Fusion: M5 model saved to outputs/models/m5_fusion_gru.pt
+2026-05-13 13:41:05,015 [INFO] M5_Fusion: M5 complete. Fusion MSE: 3296.66494
+
+2026-05-13 13:41:05,026 [INFO] M6_Fault: ==================================================
+2026-05-13 13:41:05,026 [INFO] M6_Fault: MODULE 6: Fault Classification (1D CNN)
+2026-05-13 13:41:05,026 [INFO] M6_Fault: ==================================================
+2026-05-13 13:41:05,193 [INFO] M6_Fault: Dataset: (2000, 1024), classes: [0 1 2 3]
+2026-05-13 13:41:05,230 [INFO] M6_Fault: Training 1D CNN on cpu...
+2026-05-13 13:41:52,353 [INFO] M6_Fault: Epoch [10/20] Train Loss: 0.0003 Acc: 1.000 | Val Loss: 0.0000 Acc: 1.000
+2026-05-13 13:42:37,161 [INFO] M6_Fault: Epoch [20/20] Train Loss: 0.0002 Acc: 1.000 | Val Loss: 0.0000 Acc: 1.000
+2026-05-13 13:42:37,370 [INFO] M6_Fault: M6 Test Accuracy: 1.000
+2026-05-13 13:42:37,931 [INFO] M6_Fault: M6 model saved to outputs/models/m6_cnn1d_fault.pt
+2026-05-13 13:42:37,931 [INFO] M6_Fault: M6 complete. Accuracy: 1.000
+
+2026-05-13 13:42:37,943 [INFO] M7_Forecasting: ==================================================
+2026-05-13 13:42:37,943 [INFO] M7_Forecasting: MODULE 7: Load Forecasting (Temporal Fusion Transformer)
+2026-05-13 13:42:37,943 [INFO] M7_Forecasting: ==================================================
+2026-05-13 13:42:38,011 [INFO] M7_Forecasting: Training TFT Forecaster on cpu...
+2026-05-13 13:46:23,095 [INFO] M7_Forecasting: Epoch [20/25] Train: 2.6113, Val: 2.2361
+2026-05-13 13:47:20,808 [INFO] M7_Forecasting: M7 Test MAE: 6.543
+2026-05-13 13:47:21,574 [INFO] M7_Forecasting: M7 model saved to outputs/models/m7_tft_forecaster.pt
+2026-05-13 13:47:21,574 [INFO] M7_Forecasting: M7 complete. MAE=6.543
+
+2026-05-13 13:47:22,207 [INFO] M8_Threshold: ==================================================
+2026-05-13 13:47:22,208 [INFO] M8_Threshold: MODULE 8: Adaptive Thresholds (Bayesian Optimisation)
+2026-05-13 13:47:22,208 [INFO] M8_Threshold: ==================================================
+2026-05-13 13:47:22,212 [INFO] M8_Threshold: Optimising thresholds for 3 machines...
+2026-05-13 13:47:22,814 [INFO] M8_Threshold: Machine 'machine_A': Best threshold=1.1166, F1=0.736
+2026-05-13 13:47:23,209 [INFO] M8_Threshold: Machine 'machine_B': Best threshold=0.9868, F1=0.764
+2026-05-13 13:47:23,573 [INFO] M8_Threshold: Machine 'machine_C': Best threshold=1.0833, F1=0.765
+2026-05-13 13:47:24,559 [INFO] M8_Threshold: Machine 'comparison': Best threshold=1.1166, F1=0.736
+2026-05-13 13:47:24,559 [INFO] M8_Threshold: Static F1: 0.644 | Bayesian F1: 0.736 | Improvement: 14.3%
+2026-05-13 13:47:24,562 [INFO] M8_Threshold: M8 thresholds saved to outputs/models/m8_thresholds.json
+2026-05-13 13:47:24,563 [INFO] M8_Threshold: M8 complete. Avg F1: 0.755
+
+2026-05-13 13:47:24,636 [INFO] M9_Explainability: ==================================================
+2026-05-13 13:47:24,636 [INFO] M9_Explainability: MODULE 9: Root Cause Analysis (SHAP + DoWhy)
+2026-05-13 13:47:24,636 [INFO] M9_Explainability: ==================================================
+2026-05-13 13:47:31,760 [INFO] M3_Maintenance: Fitting Random Forest on 733 samples, 231 features...
+2026-05-13 13:47:32,240 [INFO] M3_Maintenance: Train weighted F1: 1.000
+2026-05-13 13:47:46,362 [INFO] M3_Maintenance: Cross-val F1: 0.723 ± 0.035
+2026-05-13 13:47:50,958 [INFO] M9_Explainability: SHAP explainer initialised (type=tree)
+2026-05-13 13:47:51,732 [INFO] M9_Explainability: SHAP summary plot saved: outputs/plots/m9_shap_summary.png
+2026-05-13 13:47:51,737 [INFO] M9_Explainability: Fault propagation path: s6_ptp
+2026-05-13 13:47:51,737 [INFO] M9_Explainability: M9 complete.
+
+2026-05-13 13:47:51,752 [INFO] M10_Edge: ==================================================
+2026-05-13 13:47:51,752 [INFO] M10_Edge: MODULE 10: Edge Deployment (Distillation + Quantisation)
+2026-05-13 13:47:51,752 [INFO] M10_Edge: ==================================================
+2026-05-13 13:47:51,752 [INFO] M10_Edge: Training teacher model for distillation...
+2026-05-13 13:47:51,963 [INFO] M6_Fault: Training 1D CNN on cpu...
+2026-05-13 13:48:29,184 [INFO] M6_Fault: Epoch [10/20] Train Loss: 0.0003 Acc: 1.000 | Val Loss: 0.0000 Acc: 1.000
+2026-05-13 13:49:03,854 [INFO] M6_Fault: Epoch [20/20] Train Loss: 0.0002 Acc: 1.000 | Val Loss: 0.0000 Acc: 1.000
+2026-05-13 13:49:03,856 [INFO] M10_Edge: Teacher params: 60,740
+2026-05-13 13:49:03,856 [INFO] M10_Edge: Student params: 4,004
+2026-05-13 13:49:03,857 [INFO] M10_Edge: Knowledge Distillation: T=4.0, alpha=0.7, device=cpu
+2026-05-13 13:49:15,698 [INFO] M10_Edge: Epoch [10/30] Distill Loss: 0.5431 | Val Acc: 1.000
+2026-05-13 13:49:27,666 [INFO] M10_Edge: Epoch [20/30] Distill Loss: 0.3941 | Val Acc: 1.000
+2026-05-13 13:49:39,632 [INFO] M10_Edge: Epoch [30/30] Distill Loss: 0.3347 | Val Acc: 1.000
+2026-05-13 13:49:39,821 [INFO] M10_Edge: Teacher accuracy: 1.000 | Student accuracy: 1.000
+2026-05-13 13:49:39,933 [INFO] M10_Edge: Dynamic INT8 quantised model saved: outputs/models/m10_student_quantised.pt
+2026-05-13 13:49:39,946 [WARNING] M10_Edge: ONNX export failed (may need onnx installed): No module named 'onnxscript'
+2026-05-13 13:49:39,947 [INFO] M10_Edge: Benchmarking models for edge deployment...
+2026-05-13 13:49:40,088 [INFO] M10_Edge: teacher      | Params: 60,740 | Latency: 1.08 ms
+2026-05-13 13:49:40,145 [INFO] M10_Edge: student      | Params: 4,004 | Latency: 0.48 ms
+2026-05-13 13:49:40,230 [INFO] M10_Edge: quantised    | Params: 2,816 | Latency: 0.61 ms
+2026-05-13 13:49:40,779 [INFO] M10_Edge: M10 complete. Compression: 15.2x, Accuracy retained: 100.0%
+
+2026-05-13 13:49:40,786 [INFO] IoTPlatform: Results saved to outputs/reports/pipeline_results.json
+2026-05-13 15:01:29,209 [INFO] IoTPlatform: Smart Industrial IoT Monitoring Platform
+2026-05-13 15:01:29,210 [INFO] IoTPlatform: Version: 1.0.0
+2026-05-13 15:01:29,210 [INFO] IoTPlatform: Running full pipeline (all 10 modules)...
+2026-05-13 15:01:30,332 [INFO] M1_Anomaly: ==================================================
+2026-05-13 15:01:30,332 [INFO] M1_Anomaly: MODULE 1: Anomaly Detection (Isolation Forest)
+2026-05-13 15:01:30,332 [INFO] M1_Anomaly: ==================================================
+2026-05-13 15:01:30,332 [INFO] M1_Anomaly: Generating synthetic sensor data...
+2026-05-13 15:01:30,434 [INFO] M1_Anomaly: Fitting Isolation Forest...
+2026-05-13 15:01:30,678 [INFO] M1_Anomaly: Anomaly threshold set at 95th percentile: 0.5109
+2026-05-13 15:01:32,343 [INFO] M1_Anomaly: M1 Evaluation: F1=0.527, AUC=0.889
+2026-05-13 15:01:32,450 [INFO] M1_Anomaly: M1 model saved to outputs/models/m1_isolation_forest.pkl
+2026-05-13 15:01:32,450 [INFO] M1_Anomaly: M1 complete.
+
+2026-05-13 15:01:32,453 [INFO] M2_Denoising: ==================================================
+2026-05-13 15:01:32,455 [INFO] M2_Denoising: MODULE 2: Signal Denoising (LSTM Autoencoder)
+2026-05-13 15:01:32,455 [INFO] M2_Denoising: ==================================================
+2026-05-13 15:01:32,550 [INFO] M2_Denoising: Created 2970 windows of shape (30, 8)
+2026-05-13 15:01:35,280 [INFO] M2_Denoising: Training LSTM Autoencoder on cpu...
+2026-05-13 15:01:52,361 [INFO] M2_Denoising: Epoch [10/20] Train: 0.2954, Val: 3204.3642
+2026-05-13 15:02:10,138 [INFO] M2_Denoising: Epoch [20/20] Train: 0.2868, Val: 3205.0175
+2026-05-13 15:02:10,582 [INFO] M2_Denoising: Reconstruction error threshold: 0.657265
+2026-05-13 15:02:10,686 [INFO] M2_Denoising: Detected 594 anomalous windows from 594 test windows
+2026-05-13 15:02:11,758 [INFO] M2_Denoising: M2 model saved to outputs/models/m2_lstm_autoencoder.pt
+2026-05-13 15:02:11,759 [INFO] M2_Denoising: M2 complete.
+
+2026-05-13 15:02:11,766 [INFO] M3_Maintenance: ==================================================
+2026-05-13 15:02:11,766 [INFO] M3_Maintenance: MODULE 3: Predictive Maintenance (Random Forest)
+2026-05-13 15:02:11,766 [INFO] M3_Maintenance: ==================================================
+2026-05-13 15:02:11,766 [INFO] M3_Maintenance: Generating CMAPSS-like engine data...
+2026-05-13 15:02:13,073 [INFO] M3_Maintenance: Engineering features from sensor windows...
+2026-05-13 15:02:19,425 [INFO] M3_Maintenance: Fitting Random Forest on 965 samples, 231 features...
+2026-05-13 15:02:20,250 [INFO] M3_Maintenance: Train weighted F1: 1.000
+2026-05-13 15:02:32,843 [INFO] M3_Maintenance: Cross-val F1: 0.695 ± 0.026
+2026-05-13 15:02:33,718 [INFO] M3_Maintenance: M3 model saved to outputs/models/m3_random_forest.pkl
+2026-05-13 15:02:33,718 [INFO] M3_Maintenance: M3 complete. Weighted F1: 0.741
+
+2026-05-13 15:02:33,729 [INFO] M4_RUL: ==================================================
+2026-05-13 15:02:33,730 [INFO] M4_RUL: MODULE 4: Remaining Useful Life (LSTM Regression)
+2026-05-13 15:02:33,730 [INFO] M4_RUL: ==================================================
+2026-05-13 15:02:35,545 [INFO] M4_RUL: Training LSTM RUL model on cpu...
+2026-05-13 15:03:40,748 [INFO] M4_RUL: Epoch [20/30] Train: 1866.5892, Val: 1828.3388
+2026-05-13 15:04:12,318 [INFO] M4_RUL: Best val loss: 1788.6955
+2026-05-13 15:04:12,587 [INFO] M4_RUL: M4 Test - RMSE: 42.42, MAE: 38.94, NASA Score: 775466.31
+2026-05-13 15:04:13,273 [INFO] M4_RUL: M4 model saved to outputs/models/m4_lstm_rul.pt
+2026-05-13 15:04:13,273 [INFO] M4_RUL: M4 complete. RMSE=42.42, MAE=38.94
+
+2026-05-13 15:04:13,352 [INFO] M5_Fusion: ==================================================
+2026-05-13 15:04:13,352 [INFO] M5_Fusion: MODULE 5: Sensor Fusion (Kalman Filter + GRU)
+2026-05-13 15:04:13,352 [INFO] M5_Fusion: ==================================================
+2026-05-13 15:04:13,404 [INFO] M5_Fusion: Step 1: Applying Kalman Filter...
+2026-05-13 15:04:13,486 [INFO] M5_Fusion: Step 2: Training GRU corrector on cpu...
+2026-05-13 15:04:29,442 [INFO] M5_Fusion: Epoch [10/20] Loss: 77.15005
+2026-05-13 15:04:44,279 [INFO] M5_Fusion: Epoch [20/20] Loss: 66.28899
+2026-05-13 15:04:49,831 [INFO] M5_Fusion: M5 model saved to outputs/models/m5_fusion_gru.pt
+2026-05-13 15:04:49,831 [INFO] M5_Fusion: M5 complete. Fusion MSE: 3296.66494
+
+2026-05-13 15:04:49,835 [INFO] M6_Fault: ==================================================
+2026-05-13 15:04:49,835 [INFO] M6_Fault: MODULE 6: Fault Classification (1D CNN)
+2026-05-13 15:04:49,835 [INFO] M6_Fault: ==================================================
+2026-05-13 15:04:49,960 [INFO] M6_Fault: Dataset: (2000, 1024), classes: [0 1 2 3]
+2026-05-13 15:04:49,971 [INFO] M6_Fault: Training 1D CNN on cpu...
+2026-05-13 15:05:28,736 [INFO] M6_Fault: Epoch [10/20] Train Loss: 0.0003 Acc: 1.000 | Val Loss: 0.0000 Acc: 1.000
+2026-05-13 15:06:08,133 [INFO] M6_Fault: Epoch [20/20] Train Loss: 0.0002 Acc: 1.000 | Val Loss: 0.0000 Acc: 1.000
+2026-05-13 15:06:08,326 [INFO] M6_Fault: M6 Test Accuracy: 1.000
+2026-05-13 15:06:08,837 [INFO] M6_Fault: M6 model saved to outputs/models/m6_cnn1d_fault.pt
+2026-05-13 15:06:08,837 [INFO] M6_Fault: M6 complete. Accuracy: 1.000
+
+2026-05-13 15:06:08,843 [INFO] M7_Forecasting: ==================================================
+2026-05-13 15:06:08,844 [INFO] M7_Forecasting: MODULE 7: Load Forecasting (Temporal Fusion Transformer)
+2026-05-13 15:06:08,844 [INFO] M7_Forecasting: ==================================================
+2026-05-13 15:06:08,885 [INFO] M7_Forecasting: Training TFT Forecaster on cpu...
+2026-05-13 15:09:48,531 [INFO] M7_Forecasting: Epoch [20/25] Train: 2.6113, Val: 2.2361
+2026-05-13 15:10:40,978 [INFO] M7_Forecasting: M7 Test MAE: 6.543
+2026-05-13 15:10:41,588 [INFO] M7_Forecasting: M7 model saved to outputs/models/m7_tft_forecaster.pt
+2026-05-13 15:10:41,588 [INFO] M7_Forecasting: M7 complete. MAE=6.543
+
+2026-05-13 15:10:41,916 [INFO] M8_Threshold: ==================================================
+2026-05-13 15:10:41,917 [INFO] M8_Threshold: MODULE 8: Adaptive Thresholds (Bayesian Optimisation)
+2026-05-13 15:10:41,917 [INFO] M8_Threshold: ==================================================
+2026-05-13 15:10:41,918 [INFO] M8_Threshold: Optimising thresholds for 3 machines...
+2026-05-13 15:10:42,326 [INFO] M8_Threshold: Machine 'machine_A': Best threshold=1.1166, F1=0.736
+2026-05-13 15:10:42,604 [INFO] M8_Threshold: Machine 'machine_B': Best threshold=0.9868, F1=0.764
+2026-05-13 15:10:42,867 [INFO] M8_Threshold: Machine 'machine_C': Best threshold=1.0833, F1=0.765
+2026-05-13 15:10:43,429 [INFO] M8_Threshold: Machine 'comparison': Best threshold=1.1166, F1=0.736
+2026-05-13 15:10:43,429 [INFO] M8_Threshold: Static F1: 0.644 | Bayesian F1: 0.736 | Improvement: 14.3%
+2026-05-13 15:10:43,434 [INFO] M8_Threshold: M8 thresholds saved to outputs/models/m8_thresholds.json
+2026-05-13 15:10:43,434 [INFO] M8_Threshold: M8 complete. Avg F1: 0.755
+
+2026-05-13 15:10:43,441 [INFO] M9_Explainability: ==================================================
+2026-05-13 15:10:43,442 [INFO] M9_Explainability: MODULE 9: Root Cause Analysis (SHAP + DoWhy)
+2026-05-13 15:10:43,443 [INFO] M9_Explainability: ==================================================
+2026-05-13 15:10:48,895 [INFO] M3_Maintenance: Fitting Random Forest on 733 samples, 231 features...
+2026-05-13 15:10:49,332 [INFO] M3_Maintenance: Train weighted F1: 1.000
+2026-05-13 15:11:02,662 [INFO] M3_Maintenance: Cross-val F1: 0.723 ± 0.035
+2026-05-13 15:11:05,741 [INFO] M9_Explainability: SHAP explainer initialised (type=tree)
+2026-05-13 15:11:06,464 [INFO] M9_Explainability: SHAP summary plot saved: outputs/plots/m9_shap_summary.png
+2026-05-13 15:11:06,467 [INFO] M9_Explainability: Fault propagation path: s6_ptp
+2026-05-13 15:11:06,468 [INFO] M9_Explainability: M9 complete.
+
+2026-05-13 15:11:06,471 [INFO] M10_Edge: ==================================================
+2026-05-13 15:11:06,471 [INFO] M10_Edge: MODULE 10: Edge Deployment (Distillation + Quantisation)
+2026-05-13 15:11:06,471 [INFO] M10_Edge: ==================================================
+2026-05-13 15:11:06,472 [INFO] M10_Edge: Training teacher model for distillation...
+2026-05-13 15:11:06,612 [INFO] M6_Fault: Training 1D CNN on cpu...
+2026-05-13 15:11:41,157 [INFO] M6_Fault: Epoch [10/20] Train Loss: 0.0003 Acc: 1.000 | Val Loss: 0.0000 Acc: 1.000
+2026-05-13 15:12:15,684 [INFO] M6_Fault: Epoch [20/20] Train Loss: 0.0002 Acc: 1.000 | Val Loss: 0.0000 Acc: 1.000
+2026-05-13 15:12:15,686 [INFO] M10_Edge: Teacher params: 60,740
+2026-05-13 15:12:15,686 [INFO] M10_Edge: Student params: 4,004
+2026-05-13 15:12:15,687 [INFO] M10_Edge: Knowledge Distillation: T=4.0, alpha=0.7, device=cpu
+2026-05-13 15:12:26,075 [INFO] M10_Edge: Epoch [10/30] Distill Loss: 0.5431 | Val Acc: 1.000
+2026-05-13 15:12:36,986 [INFO] M10_Edge: Epoch [20/30] Distill Loss: 0.3941 | Val Acc: 1.000
+2026-05-13 15:12:47,995 [INFO] M10_Edge: Epoch [30/30] Distill Loss: 0.3347 | Val Acc: 1.000
+2026-05-13 15:12:48,182 [INFO] M10_Edge: Teacher accuracy: 1.000 | Student accuracy: 1.000
+2026-05-13 15:12:48,288 [INFO] M10_Edge: Dynamic INT8 quantised model saved: outputs/models/m10_student_quantised.pt
+2026-05-13 15:12:48,306 [WARNING] M10_Edge: ONNX export failed (may need onnx installed): No module named 'onnxscript'
+2026-05-13 15:12:48,306 [INFO] M10_Edge: Benchmarking models for edge deployment...
+2026-05-13 15:12:48,431 [INFO] M10_Edge: teacher      | Params: 60,740 | Latency: 1.06 ms
+2026-05-13 15:12:48,481 [INFO] M10_Edge: student      | Params: 4,004 | Latency: 0.44 ms
+2026-05-13 15:12:48,565 [INFO] M10_Edge: quantised    | Params: 2,816 | Latency: 0.69 ms
+2026-05-13 15:12:48,909 [INFO] M10_Edge: M10 complete. Compression: 15.2x, Accuracy retained: 100.0%
+
+2026-05-13 15:12:48,919 [INFO] IoTPlatform: Results saved to outputs/reports/pipeline_results.json

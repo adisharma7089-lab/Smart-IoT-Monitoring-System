@@ -1,0 +1,108 @@
+project:
+  name: "Smart IoT Monitoring Platform"
+  version: "1.0.0"
+  seed: 42
+
+data:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  window_size: 30
+  stride: 1
+  test_split: 0.2
+  val_split: 0.1
+
+m1_anomaly:
+  n_estimators: 100
+  contamination: 0.05
+  max_samples: "auto"
+  random_state: 42
+  threshold_percentile: 95
+
+m2_denoising:
+  hidden_size: 64
+  num_layers: 2
+  latent_dim: 32
+  epochs: 20
+  batch_size: 32
+  learning_rate: 0.001
+  dropout: 0.2
+
+m3_maintenance:
+  n_estimators: 200
+  max_depth: 15
+  min_samples_split: 5
+  min_samples_leaf: 2
+  random_state: 42
+  cv_folds: 5
+  classes: ["Healthy", "Warning", "Critical"]
+
+m4_rul:
+  hidden_size: 64
+  num_layers: 2
+  epochs: 30
+  batch_size: 128
+  learning_rate: 0.001
+  dropout: 0.2
+  max_rul: 125
+  window_size: 30
+
+m5_fusion:
+  gru_hidden: 64
+  gru_layers: 2
+  process_noise: 0.01
+  measurement_noise: 0.1
+  epochs: 20
+  batch_size: 32
+  learning_rate: 0.001
+  window_size: 30  # Fixed: explicit; must match data.window_size
+
+m6_fault:
+  num_classes: 4
+  fault_labels: ["Normal", "Bearing_Wear", "Imbalance", "Misalignment"]
+  kernel_sizes: [7, 5, 3]
+  filters: [32, 64, 128]
+  epochs: 20
+  batch_size: 32
+  learning_rate: 0.001
+  dropout: 0.3
+
+m7_forecasting:
+  d_model: 64
+  num_heads: 4
+  num_encoder_layers: 2
+  num_decoder_layers: 2
+  dropout: 0.1
+  forecast_horizon: 24
+  lookback: 96
+  epochs: 25
+  batch_size: 32
+  learning_rate: 0.0005
+
+m8_threshold:
+  n_trials: 100
+  timeout: 300
+  metric: "f1"
+  direction: "maximize"
+  threshold_range: [0.1, 0.99]
+
+m9_explainability:
+  n_shap_samples: 100
+  max_display: 15
+  causal_method: "backdoor"
+
+m10_edge:
+  student_hidden: 32
+  temperature: 4.0
+  alpha: 0.7
+  distill_epochs: 30
+  quantisation_backend: "qnnpack"
+  target_device: "cpu"
+
+outputs:
+  models_dir: "outputs/models"
+  plots_dir: "outputs/plots"
+  reports_dir: "outputs/reports"
+
+logging:
+  level: "INFO"
+  file: "outputs/pipeline.log"
